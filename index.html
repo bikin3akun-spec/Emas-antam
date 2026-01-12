@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Penjualan Emas ANTAM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {font-family:Arial; margin:0; background:#f4f4f4;}
+header {background:#d4af37; padding:20px; text-align:center;}
+.container {max-width:1200px; margin:auto; padding:20px;}
+.products {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px;}
+.card {background:#fff; padding:15px; border-radius:10px; text-align:center;}
+button {padding:8px 12px; border:none; border-radius:5px; background:#0a8f3c; color:#fff; cursor:pointer;}
+button:hover {background:#066b2d;}
+.cart {background:#fff; padding:20px; border-radius:10px; margin-top:30px;}
+.cart ul {list-style:none; padding:0;}
+.cart li {display:flex; justify-content:space-between; margin-bottom:8px;}
+.total {font-weight:bold; font-size:18px;}
+.wa-btn {
+  display:inline-block;
+  margin-top:12px;
+  padding:12px 18px;
+  background:#25D366;
+  color:#fff;
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:bold;
+}
+footer {background:#222; color:#fff; text-align:center; padding:15px; margin-top:30px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Penjualan Emas ANTAM</h1>
+<p>1 Gram – 1 Kilogram | Keranjang Belanja</p>
+</header>
+
+<div class="container">
+
+<h2>Produk</h2>
+<div class="products">
+  <div class="card">
+    <h3>Emas ANTAM 1 Gram</h3>
+    <p>Rp 1.200.000</p>
+    <button onclick="addToCart('Emas 1 Gram',1200000)">Tambah</button>
+  </div>
+
+  <div class="card">
+    <h3>Emas ANTAM 5 Gram</h3>
+    <p>Rp 5.900.000</p>
+    <button onclick="addToCart('Emas 5 Gram',5900000)">Tambah</button>
+  </div>
+
+  <div class="card">
+    <h3>Emas ANTAM 10 Gram</h3>
+    <p>Rp 11.700.000</p>
+    <button onclick="addToCart('Emas 10 Gram',11700000)">Tambah</button>
+  </div>
+
+  <div class="card">
+    <h3>Emas ANTAM 100 Gram</h3>
+    <p>Rp 116.000.000</p>
+    <button onclick="addToCart('Emas 100 Gram',116000000)">Tambah</button>
+  </div>
+
+  <div class="card">
+    <h3>Emas ANTAM 1 Kilogram</h3>
+    <p>Rp 1.155.000.000</p>
+    <button onclick="addToCart('Emas 1 Kg',1155000000)">Tambah</button>
+  </div>
+</div>
+
+<div class="cart">
+<h2>🛒 Keranjang Belanja</h2>
+<ul id="cartItems"></ul>
+<p class="total">Total: Rp <span id="total">0</span></p>
+
+<h3>Checkout – Transfer Bank BRI</h3>
+<p><strong>No Rekening BRI:</strong><br>0238 0103 6163 536</p>
+
+<a class="wa-btn"
+   href="https://wa.me/6285654801097"
+   target="_blank">
+   💬 Hubungi via WhatsApp
+</a>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Penjualan Emas ANTAM</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+  cart.push({name,price});
+  total += price;
+  renderCart();
+}
+
+function removeItem(index){
+  total -= cart[index].price;
+  cart.splice(index,1);
+  renderCart();
+}
+
+function renderCart(){
+  let list = document.getElementById("cartItems");
+  list.innerHTML = "";
+  cart.forEach((item,index)=>{
+    list.innerHTML += `
+      <li>
+        ${item.name} - Rp ${item.price.toLocaleString()}
+        <button onclick="removeItem(${index})">X</button>
+      </li>`;
+  });
+  document.getElementById("total").innerText = total.toLocaleString();
+}
+</script>
+
+</body>
+</html>
